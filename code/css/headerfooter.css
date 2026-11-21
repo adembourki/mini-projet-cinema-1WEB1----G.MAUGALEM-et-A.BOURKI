@@ -1,0 +1,185 @@
+nav {
+  color: black;
+  height: 12vh;
+  width: 100vw;
+  display: flex;
+  background-color: white;
+  align-items: center;
+  padding: 0 3%;
+  justify-content: space-between;
+  border-bottom: 4px solid black;
+}
+
+nav a {
+  text-decoration: none;
+  color: black;
+  font-size: large;
+  font-style: oblique;
+}
+
+.gauche {
+  background: url(../../photo/cinemalogo.png) no-repeat center;
+  height: 11vh;
+  width: 13vh;
+  background-size: contain;
+}
+.droite {
+  gap: 15px;
+  display: flex;
+  justify-content: end;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.droite ul li {
+  cursor: pointer;
+}
+
+.droite ul li:hover {
+  text-decoration: underline;
+  transition: all 0.6s ease-in-out;
+  text-decoration-color: grey;
+  font-size: 20px;
+  padding: 5px;
+}
+
+footer p {
+  color: white;
+}
+footer {
+  height: auto;
+  width: 100%;
+  background-color: black;
+  color: white;
+  display: flex;
+  padding: 4% 0 0 7%;
+  gap: 10%;
+  font-family: "Noto Sans SC", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+.titre {
+  font-weight: 800;
+  text-transform: uppercase;
+  padding-bottom: 20px;
+}
+
+.sous-titre {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sous-titre li:hover {
+  color: grey;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: "Noto Sans SC", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  background-color: white;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.selectionner {
+  color: grey;
+}
+
+@media only screen and (max-width: 992px) {
+  nav {
+    padding: 0 2%;
+  }
+  .droite ul {
+    gap: 15px;
+  }
+  footer {
+    gap: 5%;
+    padding: 4% 2%;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    height: auto;
+    padding: 15px 0;
+    justify-content: center;
+  }
+
+  .gauche {
+    height: 80px;
+    width: 100px;
+    margin-bottom: 15px;
+  }
+
+  .droite {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .droite ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  footer {
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .sous-titre {
+    align-items: center;
+  }
+}
+
+@media (min-width: 2000px) and (max-width: 2560px) {
+  .droite a {
+    font-size: 25px;
+  }
+
+  footer a {
+    font-size: 25px;
+  }
+
+  .titre {
+    font-size: 25px;
+  }
+
+  .sous-titre {
+    font-size: 25px;
+  }
+
+  .droite ul li:hover {
+    text-decoration: underline;
+    transition: all 0.6s ease-in-out;
+    text-decoration-color: grey;
+    font-size: 30px;
+    padding: 5px;
+  }
+}

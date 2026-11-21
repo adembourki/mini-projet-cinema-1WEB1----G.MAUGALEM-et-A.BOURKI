@@ -1,0 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+
+.erreur {
+  font-family: Noto Sans Sc;
+  margin-top: 250px;
+}
+
+a {
+  text-decoration: none;
+}
