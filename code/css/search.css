@@ -1,5 +1,114 @@
-body {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+#recherche {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+#search {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 2px solid black;
+  border-radius: 8px;
+}
+
+#search:focus {
+  outline: 3px solid orange;
+  outline-offset: 2px;
+}
+
+/* Grille des résultats */
+#result {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+#result p {
+  grid-column: 1 / -1;
+}
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid black;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+}
+
+.carte-affiche {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.carte-titre {
+  font-size: 1rem;
+  padding: 0 10px;
+}
+
+.carte-lien {
+  margin: auto 10px 10px;
+  padding: 8px;
+  text-align: center;
+  color: white;
+  background-color: black;
+  border-radius: 6px;
+}
+
+.carte-lien:hover,
+.carte-lien:focus {
+  background-color: grey;
+}
+
+#charger-plus {
+  display: block;
+  margin: 24px auto;
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: white;
+  background-color: black;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#charger-plus:hover,
+#charger-plus:focus {
+  background-color: grey;
+}
+
+#charger-plus[hidden] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  main {
+    padding: 40px 32px;
+  }
+
+  #recherche {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  #result {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+  }
 }
