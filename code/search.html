@@ -15,6 +15,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link rel="stylesheet" href="./css/search.css">
+    <script src="./js/search.js" type="module"></script>
   </head>
   <body>
    <header>
@@ -23,12 +24,12 @@
         <div class="droite">
           <ul>
             <li>
-              <a class="button" href="index.html" aria-current="page"
+              <a class="button" href="index.html" 
                 >Accueil</a
               >
             </li>
             <li>
-              <a class="button selectionner" href="search.html">Recherche</a>
+              <a class="button selectionner" href="search.html" aria-current="page">Recherche</a>
             </li>
           </ul>
         </div>
@@ -36,7 +37,14 @@
     </header>
     <main>
       <h1>Notre Catalogue</h1>
-      <input type="search">
+      <div id="Recherche">    
+          <label for="search">Nom du film :</label>
+          <input id="search"   type="search" placeholder="Titre, Acteur... ">
+      </div>
+      <div id="Result" aria-live="polite">
+
+      </div>
+      <button type="button" hidden id="button">Charger plus</button>
     </main>
     <footer>
       <div class="title">
