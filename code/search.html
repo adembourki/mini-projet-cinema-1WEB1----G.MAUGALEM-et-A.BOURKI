@@ -14,22 +14,25 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="./css/search.css">
+    <link rel="stylesheet" href="./css/search.css" />
     <script src="./js/search.js" type="module"></script>
   </head>
   <body>
-   <header>
+    <header>
       <nav>
         <div class="gauche"></div>
         <div class="droite">
           <ul>
             <li>
-              <a class="button" href="index.html" 
-                >Accueil</a
-              >
+              <a class="button" href="index.html">Accueil</a>
             </li>
             <li>
-              <a class="button selectionner" href="search.html" aria-current="page"><i class="fa-sharp fa-solid fa-magnifying-glass"></i></a>
+              <a
+                class="button selectionner"
+                href="search.html"
+                aria-current="page"
+                ><i class="fa-sharp fa-solid fa-magnifying-glass"></i
+              ></a>
             </li>
           </ul>
         </div>
@@ -37,13 +40,13 @@
     </header>
     <main>
       <h1>Notre Catalogue</h1>
-      <div id="recherche">    
-          <label for="search"><i class="fa-sharp fa-solid fa-magnifying-glass"></i></label>
-          <input id="search"   type="search" placeholder="Ex : Transformers ">
+      <div id="recherche">
+        <label for="search"
+          ><i class="fa-sharp fa-solid fa-magnifying-glass"></i
+        ></label>
+        <input id="search" type="search" placeholder="Ex : Transformers " />
       </div>
-      <div id="result" aria-live="polite">
-
-      </div>
+      <div id="result" aria-live="polite"></div>
       <button type="button" hidden id="charger-plus">Charger plus</button>
     </main>
     <footer>
