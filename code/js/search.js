@@ -31,7 +31,7 @@ function creerCarteFilm(film) {
   lien.classList.add("carte-lien");
 
   affiche.src =
-    film.Poster !== "N/A" ? film.Poster : "../photo/logocinevallee.png";
+    film.Poster !== "N/A" ? film.Poster : "../photo/affiche_indisponible.jpg";
   affiche.addEventListener("error", () => {
     affiche.src = "../photo/affiche_indisponible.jpg";
   });
@@ -50,6 +50,30 @@ let minuteur;
 let requeteEnCours = "";
 let nombreResultats = 0;
 let page = 1;
+
+
+function afficherFilms(donnees, ajouter = false) {
+  if (!ajouter) {
+    conteneurResultats.replaceChildren();
+  }
+
+  if (donnees.Response === "False") {
+    if (!ajouter) {
+      const message = document.createElement("p");
+      message.textContent = "Aucun film trouvé. Essayez un autre titre.";
+      conteneurResultats.append(message);
+    }
+    return;
+  }
+
+  donnees.Search.forEach((film) => {
+    conteneurResultats.append(creerCarteFilm(film));
+  });
+}
+
+function mettreAJourBouton() {
+  boutonChargerPlus.hidden = page * 10 >= nombreResultats;
+}
 
 champRecherche.addEventListener("input", () => {
   clearTimeout(minuteur);
@@ -76,27 +100,26 @@ champRecherche.addEventListener("input", () => {
     page = 1;
     nombreResultats = donnees.Response === "True" ? Number(donnees.totalResults) : 0;
 
-
     afficherFilms(donnees);
+    mettreAJourBouton();
   }, 300);
 });
 
-function afficherFilms(donnees, ajouter = false) {
-  if (!ajouter) {
-    conteneurResultats.replaceChildren();
-  }
+boutonChargerPlus.addEventListener("click", async () => {
+  const requeteDuClic = requeteEnCours;
+  const pageSuivante = page + 1;
 
-  if (donnees.Response === "False") {
-    if (!ajouter) {
-      const message = document.createElement("p");
-      message.textContent = "Aucun film trouvé. Essayez un autre titre.";
-      conteneurResultats.append(message);
-    }
+  boutonChargerPlus.disabled = true;
+  const donnees = await rechercherFilms(requeteDuClic, pageSuivante);
+  boutonChargerPlus.disabled = false;
+
+  if (requeteDuClic !== champRecherche.value.trim()) {
     return;
   }
 
-  donnees.Search.forEach((film) => {
-    conteneurResultats.append(creerCarteFilm(film));
-  });
-}
-
+  if (donnees.Response === "True") {
+    page = pageSuivante;
+    afficherFilms(donnees, true);
+    mettreAJourBouton();
+  }
+});
