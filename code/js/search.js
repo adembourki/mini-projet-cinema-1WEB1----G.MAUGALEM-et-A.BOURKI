@@ -4,7 +4,6 @@ const champRecherche = document.getElementById("search");
 const conteneurResultats = document.getElementById("result");
 const boutonChargerPlus = document.getElementById("charger-plus");
 
-
 async function rechercherFilms(requete, page = 1) {
   const url = `https://www.omdbapi.com/?apikey=${CLE_API}&s=${encodeURIComponent(requete)}&page=${page}`;
 
@@ -20,7 +19,6 @@ async function rechercherFilms(requete, page = 1) {
   }
 }
 
-
 function creerCarteFilm(film) {
   const carte = document.createElement("article");
   const affiche = document.createElement("img");
@@ -32,7 +30,11 @@ function creerCarteFilm(film) {
   titre.classList.add("carte-titre");
   lien.classList.add("carte-lien");
 
-  affiche.src = film.Poster !== "N/A" ? film.Poster : "../photo/logocinevallee.png";
+  affiche.src =
+    film.Poster !== "N/A" ? film.Poster : "../photo/logocinevallee.png";
+  affiche.addEventListener("error", () => {
+    affiche.src = "../photo/Gemini_Generated_Image_rkiwe1rkiwe1rkiw.jpg";
+  });
   affiche.alt = `Affiche du film ${film.Title}`;
   titre.textContent = film.Title;
   lien.textContent = "En savoir plus";
