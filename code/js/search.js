@@ -33,7 +33,7 @@ function creerCarteFilm(film) {
   affiche.src =
     film.Poster !== "N/A" ? film.Poster : "../photo/logocinevallee.png";
   affiche.addEventListener("error", () => {
-    affiche.src = "../photo/Gemini_Generated_Image_rkiwe1rkiwe1rkiw.jpg";
+    affiche.src = "../photo/affiche_indisponible.jpg";
   });
   affiche.alt = `Affiche du film ${film.Title}`;
   titre.textContent = film.Title;
@@ -61,6 +61,9 @@ function afficherFilms(donnees) {
 }
 
 let minuteur;
+let requeteEnCours = "";
+let nombreResultats = 0;
+let page = 1;
 
 champRecherche.addEventListener("input", () => {
   clearTimeout(minuteur);
@@ -70,6 +73,9 @@ champRecherche.addEventListener("input", () => {
   if (requete === "") {
     conteneurResultats.replaceChildren();
     boutonChargerPlus.hidden = true;
+    requeteEnCours = "";
+    nombreResultats = 0;
+    page = 1;
     return;
   }
 
@@ -79,6 +85,11 @@ champRecherche.addEventListener("input", () => {
     if (requete !== champRecherche.value.trim()) {
       return;
     }
+
+    requeteEnCours = requete;
+    page = 1;
+    nombreResultats = donnees.Response === "True" ? Number(donnees.totalResults) : 0;
+
 
     afficherFilms(donnees);
   }, 300);
