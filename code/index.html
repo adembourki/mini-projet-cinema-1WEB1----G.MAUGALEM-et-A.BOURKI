@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CinéVallée à l'affiche et tendance</title>
-    <link rel="stylesheet" href="./css/index.css" />
     <link rel="stylesheet" href="./css/headerfooter.css" />
+    <link rel="stylesheet" href="./css/index.css" />
     <link
       rel="shortcut icon"
-      href="../photo/cinemalogo.png"
+      href="../photo/logocinavalleenoir.png"
       type="image/x-icon"
     />
     <link
@@ -30,11 +30,24 @@
                 >Accueil</a
               >
             </li>
-            <li><a class="button" href="search.html">Recherche</a></li>
+            <li>
+              <a class="button" href="search.html"
+                ><i class="fa-sharp fa-solid fa-magnifying-glass"></i
+              ></a>
+            </li>
           </ul>
         </div>
       </nav>
     </header>
+    <main>
+      <section class="section-tendance">
+        <h1>Les Films Tendances</h1>
+        <div id="liste-film"></div>
+        <button type="button" id="boutton_charger">
+          Charger plus de Films
+        </button>
+      </section>
+    </main>
     <footer>
       <div class="title">
         <div class="titre">Pages</div>
@@ -90,5 +103,6 @@
         <p class="sous-titre">© 2026 CinéVallée, Inc. Tous droits réservés</p>
       </div>
     </footer>
+    <script type="module" src="./js/index.js"></script>
   </body>
 </html>

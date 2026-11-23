@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,13 +7,15 @@
     <link rel="stylesheet" href="./css/headerfooter.css" />
     <link
       rel="shortcut icon"
-      href="../photo/cinemalogo.png"
+      href="../photo/logocinavalleenoir.png"
       type="image/x-icon"
     />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+    <link rel="stylesheet" href="./css/search.css" />
+    <script src="./js/search.js" type="module"></script>
   </head>
   <body>
     <header>
@@ -22,17 +24,31 @@
         <div class="droite">
           <ul>
             <li>
-              <a class="button" href="index.html" aria-current="page"
-                >Accueil</a
-              >
+              <a class="button" href="index.html">Accueil</a>
             </li>
             <li>
-              <a class="button selectionner" href="search.html">Recherche</a>
+              <a
+                class="button selectionner"
+                href="search.html"
+                aria-current="page"
+                ><i class="fa-sharp fa-solid fa-magnifying-glass"></i
+              ></a>
             </li>
           </ul>
         </div>
       </nav>
     </header>
+    <main>
+      <h1>Notre Catalogue</h1>
+      <div id="recherche">
+        <label for="search"
+          ><i class="fa-sharp fa-solid fa-magnifying-glass"></i
+        ></label>
+        <input id="search" type="search" placeholder="Ex : Transformers " />
+      </div>
+      <div id="result" aria-live="polite"></div>
+      <button type="button" hidden id="charger-plus">Charger plus</button>
+    </main>
     <footer>
       <div class="title">
         <div class="titre">Pages</div>
