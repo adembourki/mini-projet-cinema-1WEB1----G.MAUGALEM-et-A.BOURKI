@@ -57,3 +57,27 @@ function afficherFilms(donnees) {
     conteneurResultats.append(creerCarteFilm(film));
   });
 }
+
+let minuteur;
+
+champRecherche.addEventListener("input", () => {
+  clearTimeout(minuteur);
+
+  const requete = champRecherche.value.trim();
+
+  if (requete === "") {
+    conteneurResultats.replaceChildren();
+    boutonChargerPlus.hidden = true;
+    return;
+  }
+
+  minuteur = setTimeout(async () => {
+    const donnees = await rechercherFilms(requete, 1);
+
+    if (requete !== champRecherche.value.trim()) {
+      return;
+    }
+
+    afficherFilms(donnees);
+  }, 300);
+});
