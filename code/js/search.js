@@ -45,20 +45,6 @@ function creerCarteFilm(film) {
   return carte;
 }
 
-function afficherFilms(donnees) {
-  conteneurResultats.replaceChildren();
-
-  if (donnees.Response === "False") {
-    const message = document.createElement("p");
-    message.textContent = "Aucun film trouvé. Essayez un autre titre.";
-    conteneurResultats.append(message);
-    return;
-  }
-
-  donnees.Search.forEach((film) => {
-    conteneurResultats.append(creerCarteFilm(film));
-  });
-}
 
 let minuteur;
 let requeteEnCours = "";
@@ -94,3 +80,23 @@ champRecherche.addEventListener("input", () => {
     afficherFilms(donnees);
   }, 300);
 });
+
+function afficherFilms(donnees, ajouter = false) {
+  if (!ajouter) {
+    conteneurResultats.replaceChildren();
+  }
+
+  if (donnees.Response === "False") {
+    if (!ajouter) {
+      const message = document.createElement("p");
+      message.textContent = "Aucun film trouvé. Essayez un autre titre.";
+      conteneurResultats.append(message);
+    }
+    return;
+  }
+
+  donnees.Search.forEach((film) => {
+    conteneurResultats.append(creerCarteFilm(film));
+  });
+}
+
