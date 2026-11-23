@@ -18,7 +18,11 @@ nav a {
 }
 
 .gauche {
+<<<<<<< HEAD
   background: url(../../photo/logocinavalleenoir.png) no-repeat center;
+=======
+  background: url(../../photo/logocinevallee.png) no-repeat center;
+>>>>>>> 54b6ceb31444131765bbc813be2fe1f62031e259
   height: 11vh;
   width: 13vh;
   background-size: contain;
