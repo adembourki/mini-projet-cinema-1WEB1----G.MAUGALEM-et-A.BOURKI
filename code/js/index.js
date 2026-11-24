@@ -61,6 +61,12 @@ async function afficherFilms(films) {
       film.Poster !== "N/A" ? film.Poster : "../photo/affiche_indisponible.jpg";
     img.alt = film.Title;
 
+    affiche.src =
+      film.Poster !== "N/A" ? film.Poster : "../photo/affiche_indisponible.jpg";
+    affiche.addEventListener("error", () => {
+      affiche.src = "../photo/affiche_indisponible.jpg";
+    });
+
     const titre = document.createElement("h2");
     titre.classList.add("titre-film");
     titre.textContent = film.Title;
