@@ -93,17 +93,17 @@ body {
   background-color: white;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 426px) and (max-width: 1023px) {
   #liste-film {
-    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    grid-template-columns: repeat(3, minmax(125px, 1fr));
     gap: 26px;
     row-gap: 32px;
   }
 }
 
-@media (min-width: 426px) and (max-width: 1023px) {
+@media (min-width: 1024px) {
   #liste-film {
-    grid-template-columns: repeat(3, minmax(125px, 1fr));
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
     gap: 26px;
     row-gap: 32px;
   }
