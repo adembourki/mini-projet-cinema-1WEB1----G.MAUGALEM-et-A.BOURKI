@@ -45,12 +45,10 @@ function creerCarteFilm(film) {
   return carte;
 }
 
-
 let minuteur;
 let requeteEnCours = "";
 let nombreResultats = 0;
 let page = 1;
-
 
 function afficherFilms(donnees, ajouter = false) {
   if (!ajouter) {
@@ -98,7 +96,8 @@ champRecherche.addEventListener("input", () => {
 
     requeteEnCours = requete;
     page = 1;
-    nombreResultats = donnees.Response === "True" ? Number(donnees.totalResults) : 0;
+    nombreResultats =
+      donnees.Response === "True" ? Number(donnees.totalResults) : 0;
 
     afficherFilms(donnees);
     mettreAJourBouton();
