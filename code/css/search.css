@@ -55,7 +55,7 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  
+
   overflow: hidden;
   background-color: #1c0a45;
   border: 1px solid #d4af37;
