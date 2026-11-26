@@ -60,6 +60,9 @@ async function afficherFilms(films) {
     img.src =
       film.Poster !== "N/A" ? film.Poster : "../photo/affiche_indisponible.jpg";
     img.alt = film.Title;
+    img.addEventListener("error", () => {
+      img.src = "../photo/affiche_indisponible.jpg";
+    });
 
     const titre = document.createElement("h2");
     titre.classList.add("titre-film");
