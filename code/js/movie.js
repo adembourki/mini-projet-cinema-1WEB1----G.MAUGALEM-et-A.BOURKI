@@ -1,8 +1,13 @@
+// on s'est beaucoup inspiré du js de search et movie comme c'est pratiqument la meme chose et vous pourrez retrouver quelque commentaire
+// qui explique un peu les source
+// et quand on dit que sa vient de quelque par on parle de l'idée ce n'etait pas du simple copier coller, il y a un travail derriere sa
+// que ce soit pour ce js ou un autre
+
 const cleApi = "b8433329";
 const detailsFilm = document.querySelector("#details-film");
 
-const params = new URLSearchParams(window.location.search);
-const idFilm = params.get("id");
+const params = new URLSearchParams(window.location.search); //l'idée a été reprise sur un forum
+const idFilm = params.get("id"); //l'idée a été reprise sur un forum
 
 async function chargerFilm() {
   if (!idFilm) {
@@ -57,7 +62,7 @@ function afficherFilm(film) {
       " : " +
       film.Ratings[i].Value +
       " | ";
-  }
+  } //l'idée a été reprise sur un forum
   const notes = document.createElement("p");
   notes.textContent = "Notes : " + texteNotes;
 
