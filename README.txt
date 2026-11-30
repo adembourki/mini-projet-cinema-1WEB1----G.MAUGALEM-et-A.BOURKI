@@ -17,3 +17,5 @@ Lancer le projet:
 
 Auteur de ce magnifique projet:
 Mr Gabriel Maugalem et Mr Bourki Adem - BSC-1 Supinfo
+
+Lien vers le dépôt GitHub: https://github.com/adembourki/mini-projet-cinema-1WEB1----G.MAUGALEM-et-A.BOURKI
